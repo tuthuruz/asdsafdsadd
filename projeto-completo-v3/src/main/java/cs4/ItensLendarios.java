@@ -222,7 +222,7 @@ public class ItensLendarios implements ModInitializer {
         MinecraftServer server = c(p);
         String comum = "custom_data={cs4:\"" + id + "\"},custom_name={text:\"" + d.nome()
             + "\",color:\"gold\",bold:true,italic:false},enchantment_glint_override=true" + d.extra();
-        String base = "give " + p.getUUID() + " minecraft:" + d.base();
+        String base = "execute as " + p.getUUID() + " run give @s minecraft:" + d.base();
         try {
             server.getCommands().getDispatcher().execute(base + "[" + comum + ",unbreakable={}] 1", server.createCommandSourceStack());
         } catch (Exception e1) {
